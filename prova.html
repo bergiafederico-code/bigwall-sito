@@ -2748,7 +2748,7 @@ window.BW_SB = { url: 'https://ldmjwkwylaoabnefylyl.supabase.co', anon: 'eyJhbGc
       var l = OFF.filter(function (o) { return o.tipo === 'prova' && o.sede === sedeScelta && (o.anno_da == null || y >= o.anno_da) && (o.anno_a == null || y <= o.anno_a); });
       l.forEach(function (o) {
         var g = giornoLungo(o.data);
-        box.appendChild(slotBtn(g, o.titolo + ' · ' + o.orario + ' · ' + o.sede, o.posti_liberi, 'Prova gratuita · ' + o.titolo + ' · ' + g + ', ' + o.orario + ' · ' + o.sede, o.id));
+        box.appendChild(slotBtn(g, o.orario + ' · ' + o.sede, o.posti_liberi, 'Prova gratuita · ' + g + ', ' + o.orario + ' · ' + o.sede, o.id));
       });
       if (!l.length) box.appendChild(el('p', 'meta', 'Nei prossimi giorni non ci sono prove per questo anno di nascita: chiedi in segreteria.'));
     };
