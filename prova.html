@@ -130,6 +130,25 @@ header::before { content: ""; display: block; height: 4px; background: linear-gr
 .rg-tab .log, .rg-tab .prices { border: 0; border-radius: 0; }
 .rg-card .note { margin: 0; }
 .rg-agon { font-weight: 600; }
+.rg-body { grid-template-columns: minmax(0, 1fr) !important; }
+.rg-dati { display: none !important; }
+body.editing .rg-dati { display: block !important; }
+.rg-card .field { max-width: 420px; }
+.rg-due { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (min-width: 900px) { .rg-due { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.rg-col { display: grid; gap: 12px; align-content: start; }
+.settimana { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .settimana { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .settimana { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sg-giorno { display: flex; flex-direction: column; gap: 8px; }
+.sg-testa { background: var(--ink); color: var(--surface); border-radius: 8px; padding: 8px 4px; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sg-turno { background: var(--d-soft); border-top: 4px solid var(--d); border-radius: 10px; padding: 10px 10px 11px; display: grid; gap: 3px; transition: opacity .15s; }
+.sg-ora { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sg-anni { font-family: 'Big Shoulders Display', Impact, sans-serif; font-weight: 900; font-size: 22px; line-height: 1; }
+.sg-dur { font-size: 12.5px; font-weight: 600; color: var(--d); }
+.sg-vuoto { border: 1px dashed var(--line); border-radius: 10px; padding: 12px 8px; text-align: center; font-size: 13px; color: var(--muted); }
+.sg-turno.hit { outline: 3px solid var(--d); outline-offset: -1px; }
+.sg-turno.dim { opacity: .35; }
 .rg-tab .prices td:first-child { white-space: nowrap; }
 @media (max-width: 600px) { .rg-card { padding: 20px 14px; } .rg-bar { padding-left: 14px; } }
 .rg-piede { color: var(--muted); font-size: 13.5px; }
@@ -729,7 +748,7 @@ p.card.pre-gia { display: block; }
             <small class="hint" data-k="k927">Digita l'anno di nascita: ti indichiamo i corsi adatti a te e il loro prezzo.</small>
             <input id="anno" type="number" inputmode="numeric" min="2009" max="2022" placeholder="Es. 2016">
             </div>
-            <div class="table-box rg-tab" data-sede-solo="Carmagnola">
+            <div class="table-box rg-tab rg-dati" data-sede-solo="Carmagnola">
             <table class="log years" id="years">
               <thead><tr><th scope="col" data-k="k99">Anno di nascita</th><th scope="col" data-k="k100">Giorni</th><th scope="col" data-k="k101">Orario</th></tr></thead>
               <tbody>
@@ -746,7 +765,7 @@ p.card.pre-gia { display: block; }
               </tbody>
             </table>
             </div>
-            <div class="table-box rg-tab" data-sede-solo="Alba" hidden>
+            <div class="table-box rg-tab rg-dati" data-sede-solo="Alba" hidden>
             <table class="log years" id="years-alba">
               <thead><tr><th scope="col" data-k="k928">Anno di nascita</th><th scope="col">Giorni</th><th scope="col">Orario</th></tr></thead>
               <tbody>
@@ -761,12 +780,16 @@ p.card.pre-gia { display: block; }
               </tbody>
             </table>
             </div>
+            <div class="settimana" data-da="years" data-sede-solo="Carmagnola"></div>
+            <div class="settimana" data-da="years-alba" data-sede-solo="Alba" hidden></div>
             <p class="note" id="anno-msg" data-k="k132"><br></p>
             <a class="btn solid cta" href="#prenota-prova" data-k="k916">Prenota una prova gratuita per ragazzi</a>
           </div>
 
           <div class="card rg-card">
             <div class="rg-tit"><span class="lbl" data-k="k996">Tariffe</span><h3 data-k="k997">Corsi per durata della lezione</h3></div>
+            <div class="rg-due">
+            <div class="rg-col">
             <div class="table-box rg-tab">
             <table class="prices durate" id="prezzi-ragazzi">
               <caption class="contrib" data-k="k907">Prezzi in euro, come contributo associativo.</caption>
@@ -782,6 +805,8 @@ p.card.pre-gia { display: block; }
             </table>
             </div>
             <p class="note solo-tel" data-k="k937">Scorri la tabella di lato per vedere i prezzi stagionali.</p>
+            </div>
+            <div class="rg-col">
             <div class="rg-tit rg-sub"><h3 data-k="k998">Agonismo</h3></div>
             <div class="table-box rg-tab" data-sede-solo="Carmagnola">
             <table class="prices">
@@ -798,11 +823,13 @@ p.card.pre-gia { display: block; }
               <caption class="contrib" data-k="k938">Prezzi in euro, come contributo associativo.</caption>
               <thead><tr><th scope="col" data-k="k939">Gruppi sportivi</th><th scope="col" data-k="k940">Abbonamento Annuale</th></tr></thead>
               <tbody>
-                <tr><td>U11 – U21</td><td>2 rate da 320 €<small data-k="k941"></small></td></tr>
+                <tr><td>U11 – U21</td><td>370 €<small data-k="k941">rata unica · lun e mer 17:00–19:00</small></td></tr>
               </tbody>
             </table>
             </div>
-            <p class="note rg-agon" data-k="k999">Gli orari dell'agonismo si chiedono in segreteria.</p>
+            <p class="note rg-agon" data-sede-solo="Carmagnola" data-k="k999">Gli orari dell'agonismo si chiedono in segreteria.</p>
+            </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1719,6 +1746,33 @@ p.card.pre-gia { display: block; }
     tr.classList.add(tr.dataset.dur);
     cella.setAttribute('data-dur', etichetta(min));
   });
+  /* i turni si leggono dalle tabelle (restano come dati) e si mostrano come settimana: una colonna per giorno */
+  var GIORNI_SETT = [['lun', 'Lunedì'], ['mar', 'Martedì'], ['mer', 'Mercoledì'], ['gio', 'Giovedì'], ['ven', 'Venerdì'], ['sab', 'Sabato']];
+  document.querySelectorAll('.settimana[data-da]').forEach(function (box) {
+    var tab = document.getElementById(box.getAttribute('data-da'));
+    if (!tab) return;
+    var col = {};
+    GIORNI_SETT.forEach(function (g) { col[g[0]] = []; });
+    tab.querySelectorAll('tbody tr').forEach(function (tr) {
+      var giorni = tr.cells[1].textContent.toLowerCase().match(/lun|mar|mer|gio|ven|sab/g) || [];
+      var orario = tr.cells[2].textContent.trim(), ini = orario.match(/(\d{1,2})[:.](\d{2})/);
+      giorni.forEach(function (g) { col[g].push({ tr: tr, orario: orario, ini: ini ? +ini[1] * 60 + +ini[2] : 0 }); });
+    });
+    GIORNI_SETT.forEach(function (g) {
+      var c = document.createElement('div'); c.className = 'sg-giorno';
+      var t = document.createElement('div'); t.className = 'sg-testa'; t.textContent = g[1]; c.appendChild(t);
+      col[g[0]].sort(function (a, b) { return a.ini - b.ini; }).forEach(function (x) {
+        var d = document.createElement('div'); d.className = 'sg-turno ' + (x.tr.dataset.dur || '');
+        d.dataset.from = x.tr.dataset.from; d.dataset.to = x.tr.dataset.to;
+        [['sg-ora', x.orario], ['sg-anni', x.tr.cells[0].textContent.trim()], ['sg-dur', x.tr.cells[2].getAttribute('data-dur') || '']].forEach(function (p) {
+          var sp = document.createElement('span'); sp.className = p[0]; sp.textContent = p[1]; d.appendChild(sp);
+        });
+        c.appendChild(d);
+      });
+      if (!col[g[0]].length) { var v = document.createElement('div'); v.className = 'sg-vuoto'; v.textContent = 'Nessun corso'; c.appendChild(v); }
+      box.appendChild(c);
+    });
+  });
   var prezzi = document.querySelectorAll('#prezzi-ragazzi tbody tr');
   /* prima la palestra: le sezioni corsi mostrano solo la sede scelta (la scelta vale per tutte) */
   var sedeCorsi = null;
@@ -1751,12 +1805,17 @@ p.card.pre-gia { display: block; }
       tr.classList.toggle('dim', !ok && anno.value.length === 4);
       if (ok) { n++; if (y && tr.dataset.dur) durate[tr.dataset.dur] = 1; }
     });
+    document.querySelectorAll('.settimana .sg-turno').forEach(function (d) {
+      var ok = y >= +d.dataset.from && y <= +d.dataset.to;
+      d.classList.toggle('hit', ok && !!y && anno.value.length === 4);
+      d.classList.toggle('dim', !ok && anno.value.length === 4);
+    });
     var cerca = anno.value.length === 4 && n > 0;
     prezzi.forEach(function (tr) {
       var d = (tr.className.match(/dur-[abc]/) || [])[0];
       tr.classList.toggle('dim', cerca && !durate[d]);
     });
-    var base = (sedeCorsi === 'Alba' ? msgBase + ' Ad Alba il primo anno si parte a gennaio 2027.' : msgBase).trim();
+    var base = (sedeCorsi === 'Alba' ? msgBase + ' Ad Alba i corsi vanno dal 18 gennaio al 29 maggio 2027.' : msgBase).trim();
     msg.textContent = anno.value.length === 4 ? (n ? n + (n === 1 ? ' turno' : ' turni') + ' per chi è nato nel ' + y + '. ' + base : 'Nessun corso per questo anno: chiedi in segreteria.') : base;
   });
 
