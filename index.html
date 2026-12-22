@@ -592,6 +592,37 @@ footer .foot { display: flex; justify-content: space-between; gap: 24px 40px; fl
 .prices caption.contrib { caption-side: bottom; text-align: left; color: var(--muted); font-size: 13.5px; padding: 10px 16px 12px; }
 p.card.pre-gia { display: block; }
 @media (max-width: 600px) { .tabs { display: flex; width: 100%; } .tabs button { flex: 1 1 0; padding: 8px 6px; border-radius: 14px; line-height: 1.25; } }
+
+/* Correzioni (22/12/2026): intestazioni centrate e tabelle leggibili sul telefono */
+.durate th:not(:first-child), .durate td:not(:first-child) { text-align: center; }
+@media (max-width: 600px) {
+  .first-visit { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px; }
+  .first-visit .lbl { display: block; margin-bottom: 2px; }
+  .fv-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fv-prices span { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--r-sm); padding: 10px 12px; font-size: 14px; color: var(--muted); }
+  .fv-prices b { font-size: 2.1rem; line-height: 1; margin-bottom: 4px; }
+  .prices th, .prices td { padding: 11px 8px; font-size: 14.5px; }
+  .prices th:first-child, .prices td:first-child { padding-left: 14px; }
+  .prices th:last-child, .prices td:last-child { padding-right: 14px; }
+  .prices thead th { font-size: 11px; letter-spacing: .02em; }
+  .prices th small { font-size: 10px; }
+  .rg-tab .durate th, .rg-tab .durate td { padding: 10px 4px; font-size: 14px; }
+  .rg-tab .durate th:first-child, .rg-tab .durate td:first-child { padding-left: 10px; font-size: 13px; }
+  .rg-tab .durate thead th { font-size: 10.5px; letter-spacing: 0; }
+  .durate tbody tr[class*="dur-"] td:first-child { box-shadow: inset 4px 0 0 var(--d); }
+  .rg-card { padding-left: 16px; padding-right: 16px; }
+  .rg-tab .durate th:first-child, .rg-tab .durate td:first-child { width: 76px; min-width: 0; }
+  .rg-tab .durate thead th { padding-left: 2px; padding-right: 2px; }
+  .rg-tab .durate thead tr + tr th:first-child { width: auto; padding-left: 2px; font-size: 10.5px; }
+  .rg-card .note.solo-tel { display: none; }
+}
+@media (max-width: 380px) {
+  .rg-card { padding-left: 12px; padding-right: 12px; }
+  .rg-tab .durate th, .rg-tab .durate td { padding-left: 2px; padding-right: 2px; font-size: 13.5px; }
+  .rg-tab .durate thead th { font-size: 10px; }
+  .rg-tab .durate th:first-child, .rg-tab .durate td:first-child { width: 70px; padding-left: 8px; font-size: 12.5px; }
+  .rg-tab .durate thead tr + tr th:first-child { width: auto; padding-left: 2px; font-size: 10px; }
+}
 </style>
 </head>
 <body>
